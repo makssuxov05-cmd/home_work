@@ -24,7 +24,7 @@ def get_post_end():
     return GetPost()
 
 @pytest.fixture()
-def new_object_in_del(create_post_end):
+def new_object(create_post_end):
     body = {
         "name": "Test Object",
         "data": {

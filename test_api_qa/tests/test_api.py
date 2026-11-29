@@ -1,7 +1,7 @@
 import allure
 
-def test_get_object(get_post_end, new_object_in_del):
-    get_post_end.get_in_post(new_object_in_del)
+def test_get_object(get_post_end, new_object):
+    get_post_end.get_in_post(new_object)
     get_post_end.check_status_code()
 
 
@@ -32,7 +32,7 @@ def test_post_object_negative(create_post_end, negative_data):
 
 
 
-def test_put_object_test(update_post_end):
+def test_put_object_test(update_post_end,new_object):
     body = {
         "name": "Test Object 2",
         "data": {
@@ -41,22 +41,22 @@ def test_put_object_test(update_post_end):
         }
     }
 
-    update_post_end.make_changes_in_post(1, body)
+    update_post_end.make_changes_in_post(new_object, body)
     update_post_end.check_body_name(body)
     update_post_end.check_status_code()
 
 
-def test_patch_object_test(update_post_end):
+def test_patch_object_test(update_post_end,new_object):
     body = {
         "name": "Test Object 335"
     }
-    update_post_end.make_changes_in_post_patch(1, body)
+    update_post_end.make_changes_in_post_patch(new_object, body)
     update_post_end.check_body_name(body)
     update_post_end.check_status_code()
 
 
-def test_delete_object_test(delete_post_end, new_object_in_del):
-    delete_post_end.delete_post(new_object_in_del)
+def test_delete_object_test(delete_post_end, new_object):
+    delete_post_end.delete_post(new_object)
     delete_post_end.check_status_code()
 
 
