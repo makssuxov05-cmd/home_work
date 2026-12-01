@@ -7,14 +7,14 @@ from test_api_qa.data import negative_data, object_data
 def test_post_object_test(create_object, name, color, size):
     body = {"name": name, "data": {"color": color, "size": size}}
 
-    create_object.new_object(body)
+    create_object.create_new_object(body)
     create_object.check_status_code()
     create_object.check_body_name(body)
 
 
 @pytest.mark.parametrize("body", negative_data)
 def test_post_object_negative(create_object, body):
-    create_object.new_object(body)
+    create_object.create_new_object(body)
     create_object.check_status_code_neg()
 
 

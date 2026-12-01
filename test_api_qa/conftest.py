@@ -30,16 +30,16 @@ def get_object():
 def new_object(create_object, delete_object, get_object):
     body = {"name": "Test Object", "data": {"color": "black", "size": "big"}}
 
-    response = create_object.new_post(body)
+    response = create_object.create_new_object(body)
     create_object.check_status_code()
     object_id = response.json()["id"]
 
     yield object_id
+    if delete_object.response is None or delete_object.response.status_code != 200:
+        get_object.get_in_object(object_id)
 
-    get_object.get_in_object(object_id)
-
-    if get_object.response.status_code == 200:
-        delete_object.delete_object(object_id)
+        if get_object.response.status_code == 200:
+            delete_object.delete_object(object_id)
 
 
 @pytest.fixture(autouse=True)
