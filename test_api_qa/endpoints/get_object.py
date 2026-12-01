@@ -1,13 +1,13 @@
 import allure
 import requests
-from homework22.test_api_qwertyqa.endpoints.endpoint import Endpoint
+
+from test_api_qa.endpoints.endpoint import Endpoint
 
 
 class GetObject(Endpoint):
     @allure.step("Get a post")
     def get_in_object(self, post_id):
-        self.response = requests.get(f"{self.url}/{post_id}",
-                                     headers=self.headers)
+        self.response = requests.get(f"{self.url}/{post_id}", headers=self.headers)
         self.json = self.response.json()
         return self.response
 

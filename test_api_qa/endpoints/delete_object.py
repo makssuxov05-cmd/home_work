@@ -1,6 +1,7 @@
 import allure
 import requests
-from homework22.test_api_qwertyqa.endpoints.endpoint import Endpoint
+
+from test_api_qa.endpoints.endpoint import Endpoint
 
 
 class DeleteObject(Endpoint):

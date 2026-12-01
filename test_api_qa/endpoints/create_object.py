@@ -1,6 +1,7 @@
 import allure
 import requests
-from homework22.test_api_qwertyqa.endpoints.endpoint import Endpoint
+
+from test_api_qa.endpoints.endpoint import Endpoint
 
 
 class CreateObject(Endpoint):
@@ -11,8 +12,7 @@ class CreateObject(Endpoint):
 
         self.json = None
 
-        if (self.response.headers.get("Content-Type", "")
-                .startswith("application/json")):
+        if self.response.headers.get("Content-Type", "").startswith("application/json"):
             self.json = self.response.json()
 
         return self.response

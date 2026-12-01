@@ -1,8 +1,9 @@
 import pytest
-from homework22.test_api_qwertyqa.endpoints.create_object import CreateObject
-from homework22.test_api_qwertyqa.endpoints.delete_object import DeleteObject
-from homework22.test_api_qwertyqa.endpoints.get_object import GetObject
-from homework22.test_api_qwertyqa.endpoints.update_object import UpdateObject
+
+from test_api_qa.endpoints.create_object import CreateObject
+from test_api_qa.endpoints.delete_object import DeleteObject
+from test_api_qa.endpoints.get_object import GetObject
+from test_api_qa.endpoints.update_object import UpdateObject
 
 
 @pytest.fixture()
@@ -16,7 +17,7 @@ def update_object():
 
 
 @pytest.fixture()
-def delete_objects():
+def delete_object():
     return DeleteObject()
 
 
@@ -27,10 +28,7 @@ def get_object():
 
 @pytest.fixture()
 def new_object(create_object, delete_object, get_object):
-    body = {
-        "name": "Test Object",
-        "data": {"color": "black", "size": "big"}
-    }
+    body = {"name": "Test Object", "data": {"color": "black", "size": "big"}}
 
     response = create_object.new_post(body)
     create_object.check_status_code()
@@ -56,5 +54,3 @@ def start():
     print("Start testing")
     yield
     print("Testing completed")
-
-
