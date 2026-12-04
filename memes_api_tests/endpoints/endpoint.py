@@ -30,6 +30,10 @@ class Endpoint:
     def check_status_code_not_allowed(self):
         assert self.response.status_code == 405
 
+    @allure.step("Check that status code is 400")
+    def check_status_code_bad_request(self):
+        assert self.response.status_code == 400
+
     # Response body checks
 
     @allure.step("Check that text is correct")
@@ -51,3 +55,18 @@ class Endpoint:
     @allure.step("Check that id is correct")
     def check_body_id(self, meme_id):
         assert int(self.json["id"]) == meme_id, "ID is incorrect"
+
+    @allure.step("Check that response is a list")
+    def check_body_is_list(self):
+        assert isinstance(self.json["data"], list), "Response data is not a list"
+
+    @allure.step("Check that response is a dict")
+    def check_body_in_dict(self):
+        assert isinstance(self.json, dict)
+
+    @allure.step("Check that response has id")
+    def check_body_has_id(self):
+        assert "id" in self.json
+        assert isinstance(
+            self.json["id"], int
+        )  # для post отдельная, check_body_id мы ещё не знаем, каким будет ID

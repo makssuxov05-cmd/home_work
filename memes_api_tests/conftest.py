@@ -83,3 +83,21 @@ def create_meme_without_token():
 @pytest.fixture()
 def delete_meme_without_token():
     return DeleteMeme()
+
+
+@pytest.fixture()
+def update_meme_without_token():
+    return UpdateMeme()
+
+
+@pytest.fixture()
+def delete_created_meme(delete_meme):
+    meme_ids = []
+
+    def register(meme_id):
+        meme_ids.append(meme_id)
+
+    yield register
+
+    for meme_id in meme_ids:
+        delete_meme.delete_meme(meme_id)
